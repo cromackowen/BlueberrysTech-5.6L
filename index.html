@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Blueberry's Tech — a personal hub for browser tools, scripts, experiments, and games.">
+  <title>Blueberry's Tech 2.0</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Blueberry's Tech home">
+        <span class="brand-mark">B</span><span><strong>Blueberry's Tech</strong><small>TOOLS THAT JUST WORK</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="assistant"><span>✦</span> AI Assistant <em>Beta</em></button>
+        <button class="nav-item" data-view="scripts"><span>⌘</span> Script Studio</button>
+        <button class="nav-item" data-view="bookmarklets"><span>▣</span> Bookmarklets</button>
+        <button class="nav-item" data-view="weblab"><span>⌁</span> Web Lab</button>
+        <button class="nav-item" data-view="games"><span>◈</span> Games</button>
+        <button class="nav-item" data-view="utilities"><span>⚒</span> Utilities</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">PREFERENCES</div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-note"><span class="status-dot"></span><span>All systems ready</span><small>Version 2.0.0 · Local build</small></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>Blueberry's Tech</span><b>/</b><strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="local-pill"><i></i> Running locally</span><button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☼</button></div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL TOOLKIT</div><h1>Build something <span class="gradient-text">useful.</span></h1><p class="muted">A home for your scripts, experiments, browser tools, and ideas.</p></div><div class="date-chip" id="todayChip">BLUEBERRY'S WORKSPACE</div></div>
+        <div class="hero-card"><div class="hero-content"><div class="hero-tag">✦ VERSION 2.0 IS HERE</div><h2>Your browser.<br><span class="gradient-text">Your toolbox.</span></h2><p>Keep your favorite tools close, experiment with web APIs, and build reusable scripts — all from one dashboard.</p><button class="primary-btn" data-go="scripts">Open Script Studio <span>→</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core">B<span>✦</span></div><div class="float-card float-code">&lt;/&gt; <small>JavaScript</small></div><div class="float-card float-bolt">ϟ <small>Automation</small></div><div class="float-card float-api">{ } <small>Web APIs</small></div></div></div>
+        <div class="section-heading"><div><div class="eyebrow">QUICK ACCESS</div><h2>Jump back in</h2></div><span class="muted small">Your workspace, at a glance</span></div>
+        <div class="quick-grid">
+          <button class="feature-card" data-go="assistant"><span class="feature-icon purple">✦</span><strong>AI Assistant</strong><span>Plan ideas and get coding help.</span><b>Open assistant →</b></button>
+          <button class="feature-card" data-go="scripts"><span class="feature-icon blue">⌘</span><strong>Script Studio</strong><span>Write and save reusable snippets.</span><b>Open editor →</b></button>
+          <button class="feature-card" data-go="weblab"><span class="feature-icon green">⌁</span><strong>Web Lab</strong><span>Explore public APIs and responses.</span><b>Run an experiment →</b></button>
+          <button class="feature-card" data-go="bookmarklets"><span class="feature-icon orange">▣</span><strong>Bookmarklets</strong><span>Small tools for pages you visit.</span><b>Browse tools →</b></button>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">RECENTLY ADDED</div><h2>Explore the toolkit</h2></div></div>
+        <div class="mini-list"><div class="mini-row"><span class="mini-icon">⌁</span><div><strong>Public API explorer</strong><small>Test a GET request to a public endpoint</small></div><button data-go="weblab">Try it <span>→</span></button></div><div class="mini-row"><span class="mini-icon">{ }</span><div><strong>Snippet library</strong><small>Save code locally in this browser</small></div><button data-go="scripts">Open <span>→</span></button></div></div>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="page-head"><div class="eyebrow">THINK · PLAN · CREATE</div><h1>AI Assistant</h1><p class="muted">A workspace for AI-assisted ideas. Connect your own provider through a secure backend when you're ready.</p></div>
+        <div class="notice"><strong>API connection not configured</strong><p>This starter build does not send prompts to an AI provider yet. Do not paste secret API keys into public GitHub Pages code. A small backend or serverless function is needed to keep keys private.</p></div>
+        <div class="panel assistant-panel"><div class="assistant-welcome"><div class="assistant-symbol">✦</div><h2>What are we building today?</h2><p class="muted">Choose a starting point or write down an idea to organize.</p></div><div class="prompt-chips"><button data-prompt="Help me plan a JavaScript project with clear milestones.">Plan a project</button><button data-prompt="Explain how this browser API works with a safe example.">Explain an API</button><button data-prompt="Review this code for bugs and suggest improvements.">Review code</button></div><label class="field-label" for="assistantInput">Your idea</label><textarea id="assistantInput" rows="4" placeholder="Describe what you want to build..."></textarea><div class="form-row"><span class="muted small">Local planning only — no prompt is sent.</span><button class="primary-btn" id="organizeIdea">Organize idea →</button></div><div id="ideaOutput" class="output-box hidden" aria-live="polite"></div></div>
+      </section>
+
+      <section class="view" id="view-scripts">
+        <div class="page-head"><div class="eyebrow">WRITE · SAVE · REUSE</div><h1>Script Studio</h1><p class="muted">A lightweight scratchpad for JavaScript snippets. Your saved snippets stay in this browser.</p></div>
+        <div class="studio-layout"><div class="panel editor-panel"><div class="panel-top"><div><strong>Untitled script</strong><small id="saveState">Not saved yet</small></div><div class="editor-actions"><button class="secondary-btn" id="copyCode">Copy</button><button class="primary-btn compact" id="saveCode">Save snippet</button></div></div><input class="text-input" id="snippetName" placeholder="Snippet name (e.g. Page title helper)" value="My JavaScript snippet"><textarea class="code-editor" id="codeEditor" spellcheck="false" aria-label="JavaScript code editor">// Welcome to Blueberry's Tech 2.0
+// Write a snippet, then save or copy it.
+
+const pageInfo = {
+  title: document.title,
+  url: location.href
+};
+
+console.table(pageInfo);</textarea><div class="editor-foot"><span>JavaScript · Plain text editor</span><span>Saved snippets are stored locally</span></div></div><div class="panel saved-panel"><div class="panel-top"><strong>Saved snippets</strong><span class="count-badge" id="snippetCount">0</span></div><div id="snippetList" class="snippet-list"><div class="empty-state">No saved snippets yet.<br>Save your first script to see it here.</div></div><div class="panel-hint">Tip: review code before running it. This editor intentionally does not execute pasted scripts.</div></div></div>
+      </section>
+
+      <section class="view" id="view-bookmarklets">
+        <div class="page-head"><div class="eyebrow">SMALL TOOLS · ONE CLICK AWAY</div><h1>Bookmarklets</h1><p class="muted">Handy browser helpers. Copy a tool's code and create a bookmark in your browser with that code as its address.</p></div>
+        <div class="notice"><strong>Use bookmarklets carefully</strong><p>Only install code you understand and trust. These examples are simple page-reading helpers; they don't collect or transmit your data.</p></div>
+        <div class="tool-grid" id="bookmarkletGrid">
+          <article class="tool-card"><div class="tool-card-head"><span class="feature-icon blue">T</span><span class="tag">PAGE INFO</span></div><h3>Page details</h3><p>Show the current page title, URL, and character count.</p><button class="secondary-btn copy-bookmarklet" data-tool="page">Copy bookmarklet code</button></article>
+          <article class="tool-card"><div class="tool-card-head"><span class="feature-icon purple">A</span><span class="tag">ACCESSIBILITY</span></div><h3>Link highlighter</h3><p>Temporarily outline links so they're easier to spot.</p><button class="secondary-btn copy-bookmarklet" data-tool="links">Copy bookmarklet code</button></article>
+          <article class="tool-card"><div class="tool-card-head"><span class="feature-icon green">H</span><span class="tag">READING</span></div><h3>Reading mode</h3><p>Increase text size and line spacing on the current page.</p><button class="secondary-btn copy-bookmarklet" data-tool="reading">Copy bookmarklet code</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-weblab">
+        <div class="page-head"><div class="eyebrow">LEARN HOW THE WEB WORKS</div><h1>Web Lab</h1><p class="muted">Send a simple GET request to a public test API and inspect the response. No credentials or custom headers are sent.</p></div>
+        <div class="notice"><strong>Browser security is expected</strong><p>Cross-origin requests are governed by CORS. A failed request does not prove a server is offline; it may simply decline to share its response with this page.</p></div>
+        <div class="panel lab-panel"><div class="lab-title"><div><span class="feature-icon green">⌁</span><strong>HTTP request tester</strong></div><span class="tag">GET ONLY</span></div><label class="field-label" for="apiUrl">Public API URL</label><div class="url-row"><input class="text-input" id="apiUrl" type="url" value="https://jsonplaceholder.typicode.com/todos/1" placeholder="https://api.example.com/data"><button class="primary-btn" id="sendRequest">Send request →</button></div><div class="lab-options"><span>Method: <b>GET</b></span><span>Credentials: <b>Omitted</b></span><span>Custom headers: <b>None</b></span></div><div class="response-head"><strong>Response</strong><span id="requestStatus" class="status-label">Waiting for request</span></div><pre id="apiResponse" class="response-box">// Your response will appear here.</pre><div class="muted small" id="requestTime">Only use public endpoints you are authorized to access.</div></div>
+        <div class="panel learn-panel"><h3>What to look for</h3><div class="learn-grid"><div><b>HTTP status</b><p>200 usually means the server successfully handled the request.</p></div><div><b>JSON body</b><p>Many APIs return structured data that JavaScript can parse.</p></div><div><b>CORS</b><p>The server decides which browser origins may read a cross-origin response.</p></div></div></div>
+      </section>
+
+      <section class="view" id="view-games">
+        <div class="page-head"><div class="eyebrow">TAKE A BREAK</div><h1>Games</h1><p class="muted">A small arcade area for quick browser games. More games can be added later.</p></div>
+        <div class="game-grid"><article class="game-card"><div class="game-preview memory-preview">▦</div><div class="game-info"><span class="tag">PUZZLE</span><h3>Memory Match</h3><p>Find matching pairs with as few moves as possible.</p><button class="primary-btn compact" id="startMemory">Play game →</button></div></article><article class="game-card"><div class="game-preview click-preview">✧</div><div class="game-info"><span class="tag">ARCADE</span><h3>Quick Click</h3><p>Test your reaction with a short click challenge.</p><button class="primary-btn compact" id="startClick">Play game →</button></div></article></div>
+        <div class="panel game-stage hidden" id="gameStage"><div class="panel-top"><strong id="gameTitle">Game</strong><button class="secondary-btn" id="closeGame">Close</button></div><div id="gameContent"></div></div>
+      </section>
+
+      <section class="view" id="view-utilities">
+        <div class="page-head"><div class="eyebrow">EVERYDAY HELPERS</div><h1>Utilities</h1><p class="muted">Small tools that run entirely in your browser.</p></div>
+        <div class="utility-grid"><div class="panel utility-card"><span class="feature-icon blue">Aa</span><h3>Text counter</h3><p class="muted">Count characters, words, and lines.</p><textarea id="textCounterInput" rows="5" placeholder="Paste or type text here..."></textarea><div class="stats-row"><span><b id="charCount">0</b><small>Characters</small></span><span><b id="wordCount">0</b><small>Words</small></span><span><b id="lineCount">0</b><small>Lines</small></span></div></div><div class="panel utility-card"><span class="feature-icon purple">⏱</span><h3>Focus timer</h3><p class="muted">A simple 5-minute focus session.</p><div class="timer-display" id="timerDisplay">05:00</div><div class="timer-actions"><button class="primary-btn compact" id="timerStart">Start</button><button class="secondary-btn" id="timerReset">Reset</button></div><small class="muted" id="timerMessage">Ready when you are.</small></div></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-head"><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p class="muted">Customize this local workspace.</p></div>
+        <div class="panel settings-panel"><div class="setting-row"><div><strong>Appearance</strong><p class="muted">Switch between dark and light themes.</p></div><button class="secondary-btn" id="settingsTheme">Toggle theme</button></div><div class="setting-row"><div><strong>Local data</strong><p class="muted">Saved snippets and preferences are stored in this browser.</p></div><button class="danger-btn" id="clearData">Clear saved snippets</button></div><div class="setting-row"><div><strong>About</strong><p class="muted">Blueberry's Tech 2.0 · Static GitHub Pages starter.</p></div><span class="tag">v2.0.0</span></div></div>
+      </section>
+      <footer class="footer"><span>Blueberry's Tech 2.0</span><span>Made for experimenting · Keep it curious.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
